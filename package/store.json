@@ -1,0 +1,39 @@
+{
+  "manifestVersion": 1,
+  "id": "com.github.loizzus.doom",
+  "name": "DOOM for iDrive",
+  "version": "1.0.0",
+  "requires": { "agent": ">=1.6.0" },
+  "install": {
+    "files": [
+      { "src": "payload/app/", "dest": "${app}/", "mode": "0644" },
+      { "src": "payload/bin/nbt-doom", "dest": "${app}/nbt-doom", "mode": "0755" },
+      { "src": "payload/plugin/", "dest": "${var_plugins}/Doom/", "mode": "0755" }
+    ],
+    "hooks": {
+      "preInstall": { "script": "scripts/end-game.sh", "timeout": 30 },
+      "preRemove": { "script": "scripts/end-game.sh", "timeout": 30 }
+    },
+    "reboot": "hmi-restart"
+  },
+  "logs": [
+    { "path": "/dev/shmem/nbt-doom.log" },
+    { "path": "/dev/shmem/nbt-doom.page" }
+  ],
+  "settings": {
+    "file": "${data}/doom.conf",
+    "options": [
+      { "key": "SHOW_CONTROLS", "label": "Show the controls before every game", "type": "bool", "default": true, "applies": "app-start" },
+      { "key": "SOUND", "label": "Sound", "description": "While Doom has the speakers, the radio is silent.",
+        "type": "select", "default": "all", "applies": "app-start",
+        "values": [ { "value": "all", "label": "Effects and music" }, { "value": "effects", "label": "Effects only" }, { "value": "off", "label": "Off" } ] },
+      { "key": "SCREEN", "label": "Picture", "type": "select", "default": "original", "applies": "app-start",
+        "values": [ { "value": "original", "label": "Original (4:3)" }, { "value": "wide", "label": "Wide (16:9)" }, { "value": "full", "label": "Stretched over the display" } ] },
+      { "key": "TURN_DEGREES", "label": "Turn per click of the knob", "description": "Turning the knob faster turns further per click.",
+        "type": "int", "min": 1, "max": 45, "unit": "degrees", "default": 5, "applies": "app-start" },
+      { "key": "INVERT_TURN", "label": "Turn the other way", "type": "bool", "default": false, "applies": "app-start" },
+      { "key": "ALWAYS_RUN", "label": "Always run", "description": "Only without pedals. With pedals the accelerator decides.",
+        "type": "bool", "default": true, "applies": "app-start" }
+    ]
+  }
+}
